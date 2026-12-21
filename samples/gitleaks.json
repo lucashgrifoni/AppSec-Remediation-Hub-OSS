@@ -1,0 +1,11 @@
+[
+  {
+    "RuleID": "generic-api-key",
+    "Description": "Generic API key",
+    "File": "src/settings.py",
+    "StartLine": 12,
+    "Secret": "sample-value-for-redaction-test",
+    "Fingerprint": "sample-repo:src/settings.py:generic-api-key:12",
+    "Repo": "sample/repo"
+  }
+]

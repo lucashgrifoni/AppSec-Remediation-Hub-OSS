@@ -1,0 +1,35 @@
+minimum_pre_commit_version: "3.7.0"
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Check Python sources
+        language: system
+        entry: uv run --locked --extra dev ruff check
+        types: [python]
+      - id: ruff-format
+        name: Check Python formatting
+        language: system
+        entry: uv run --locked --extra dev ruff format --check
+        types: [python]
+      - id: mypy
+        name: Check application types
+        language: system
+        entry: uv run --locked --extra dev mypy
+        pass_filenames: false
+        types: [python]
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+        args: ["detect", "--redact", "--source", "."]
+        pass_filenames: false

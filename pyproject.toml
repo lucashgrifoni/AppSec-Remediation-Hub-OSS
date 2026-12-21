@@ -1,0 +1,189 @@
+[build-system]
+requires = ["hatchling>=1.26.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "appsec-remediation-hub"
+version = "1.0.0"
+description = "Local CLI for prioritizing, assigning and verifying remediation work from existing security reports."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Lucas Henrique Grifoni" },
+]
+keywords = [
+    "appsec",
+    "devsecops",
+    "remediation",
+    "vulnerability-management",
+    "security",
+]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "packageurl-python>=0.17.6,<0.18",
+    "typer>=0.12.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.14.2",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy>=2.0.29",
+    "alembic>=1.13.1",
+    "pyyaml>=6.0.1",
+    "rich>=13.7.0",
+    "httpx>=0.27.0",
+    "structlog>=24.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "bandit[toml]>=1.7.10",
+    "build>=1.2.1",
+    "cyclonedx-bom>=4.5.0",
+    "hypothesis>=6.100.0",
+    "mkdocs-material>=9.5.0",
+    "mutmut>=2.5.0",
+    "pip-audit>=2.7.3",
+    "pre-commit>=3.7.0",
+    "pytest>=8.1.1",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.4.0",
+    "mypy>=1.9.0",
+    "types-PyYAML>=6.0.12",
+    "uv>=0.4.0",
+]
+
+[project.scripts]
+arh = "appsec_remediation_hub.interfaces.cli.app:app"
+
+[project.urls]
+Documentation = "https://lucashgrifoni.github.io/AppSec-Remediation-Hub-OSS/"
+Homepage = "https://github.com/lucashgrifoni/AppSec-Remediation-Hub-OSS"
+Issues = "https://github.com/lucashgrifoni/AppSec-Remediation-Hub-OSS/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/appsec_remediation_hub"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"samples/openvex.json" = "appsec_remediation_hub/samples/openvex.json"
+"samples/ssvc-tree.yml" = "appsec_remediation_hub/samples/ssvc-tree.yml"
+"samples/codeql.sarif" = "appsec_remediation_hub/samples/codeql.sarif"
+"samples/cyclonedx.json" = "appsec_remediation_hub/samples/cyclonedx.json"
+"samples/findings.csv" = "appsec_remediation_hub/samples/findings.csv"
+"samples/gitleaks.json" = "appsec_remediation_hub/samples/gitleaks.json"
+"samples/ownership.example.yml" = "appsec_remediation_hub/samples/ownership.example.yml"
+"samples/requirements.txt" = "appsec_remediation_hub/samples/requirements.txt"
+"samples/semgrep.sarif" = "appsec_remediation_hub/samples/semgrep.sarif"
+"samples/trivy.json" = "appsec_remediation_hub/samples/trivy.json"
+"samples/vex.json" = "appsec_remediation_hub/samples/vex.json"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/tests",
+    "/teste/h*/test_*.py",
+    "/teste/prepare_suite.py",
+    "/teste/run_suite.py",
+    "/uv.lock",
+    "/samples",
+    "/playbooks",
+    "/docs",
+    "/scripts",
+    "/vendor",
+    "/mkdocs.yml",
+    "/README.md",
+    "/LICENSE",
+    "/CHANGELOG.md",
+    "/THREAT_MODEL.md",
+    "/THIRD_PARTY_LICENSES.md",
+    "/SECURITY.md",
+    "/CONTRIBUTING.md",
+    "/CODE_OF_CONDUCT.md",
+    "/CODEOWNERS",
+    "/pyproject.toml",
+]
+
+[tool.ruff]
+extend-exclude = ["teste/execucoes"]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "B",
+    "UP",
+    "N",
+    "SIM",
+    "RUF",
+    "C4",
+    "PT",
+]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+"src/appsec_remediation_hub/interfaces/cli/app.py" = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "unit: fast pure-domain tests",
+    "integration: tests that touch the database or filesystem",
+]
+
+[tool.coverage.run]
+source = ["appsec_remediation_hub"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 80
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_decorators = false
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["yaml.*"]
+ignore_missing_imports = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/appsec_remediation_hub/domain"]
+tests_dir = ["tests/unit/domain", "tests/property"]
+pytest_add_cli_args = ["-q", "tests/unit/domain", "tests/property"]
+mutate_only_covered_lines = true

@@ -1,0 +1,8 @@
+id: iac_misconfiguration
+category: iac
+required_evidence:
+  - policy_scan
+steps:
+  - Apply secure baseline.
+  - Run IaC policy scan.
+  - Capture reviewer approval.

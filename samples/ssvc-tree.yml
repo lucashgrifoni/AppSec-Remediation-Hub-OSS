@@ -1,0 +1,7 @@
+# Illustrative local policy for the first group in samples/trivy.json.
+tree:
+  - exploitation: none
+    automatable: "no"
+    technical_impact: total
+    mission_wellbeing: medium
+    decision: attend

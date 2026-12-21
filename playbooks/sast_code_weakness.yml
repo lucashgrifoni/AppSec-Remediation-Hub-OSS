@@ -1,0 +1,9 @@
+id: sast_code_weakness
+category: sast
+required_evidence:
+  - unit_test
+  - sast_scan
+steps:
+  - Add regression test.
+  - Fix the vulnerable path.
+  - Re-run SAST.

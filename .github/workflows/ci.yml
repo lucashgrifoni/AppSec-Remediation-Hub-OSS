@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality (${{ matrix.os }}, py${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+        python-version:
+          - "3.12"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - name: Install the locked toolchain
+        run: uv sync --locked --extra dev
+
+      - name: Ruff lint
+        run: uv run --no-sync ruff check .
+
+      - name: Ruff format
+        run: uv run --no-sync ruff format --check .
+
+      - name: Mypy
+        run: uv run --no-sync mypy
+
+      - name: Pytest with original and regression suites
+        run: uv run --no-sync python -B teste/run_suite.py --ci
+
+      - name: Upload coverage to Codecov
+        if: matrix.os == 'ubuntu-latest' && github.event_name == 'push' && !github.event.repository.private && vars.ENABLE_CODECOV == 'true'
+        uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4
+        with:
+          files: teste/execucoes/ci/run/coverage.xml
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+
+      - name: pip-audit
+        run: |
+          uv export --locked --extra dev --no-emit-project --no-hashes --no-annotate --output-file teste/execucoes/ci/dependencies.txt --quiet
+          uv run --no-sync pip-audit --disable-pip --no-deps --progress-spinner off -r teste/execucoes/ci/dependencies.txt
+
+      - name: Bandit
+        run: uv run --no-sync bandit -r src
+
+  package:
+    name: Installed wheel and container
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - name: Build from the source distribution and exercise a clean installation
+        run: |
+          mkdir -p teste/execucoes/package
+          uv build --no-sources --out-dir teste/execucoes/package
+          uv export --locked --no-dev --no-emit-project --output-file teste/execucoes/package/requirements.txt --quiet
+          cd teste/execucoes/package
+          uv venv --python 3.12
+          uv pip install --require-hashes -r requirements.txt
+          uv pip install --no-deps ./*.whl
+          uv pip check
+          .venv/bin/arh --version
+          .venv/bin/arh init
+          .venv/bin/arh doctor --strict
+          .venv/bin/arh demo
+          sha256sum reports/risk-summary.md > first.sha256
+          .venv/bin/arh demo
+          sha256sum -c first.sha256
+      - name: Exercise the non-root image without network access
+        run: |
+          docker build -t hub:ci .
+          docker run --rm --network none --read-only --cap-drop ALL --tmpfs /tmp --tmpfs /workspace:uid=65532,gid=65532 hub:ci demo
+
+  secrets:
+    name: gitleaks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,35 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "name": "sample/repo"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/jinja2@3.1.4",
+      "type": "library",
+      "name": "jinja2",
+      "version": "3.1.4",
+      "purl": "pkg:pypi/jinja2@3.1.4"
+    }
+  ],
+  "vulnerabilities": [
+    {
+      "id": "CVE-2024-34064",
+      "ratings": [
+        {
+          "severity": "high",
+          "score": 8.3
+        }
+      ],
+      "affects": [
+        {
+          "ref": "pkg:pypi/jinja2@3.1.4"
+        }
+      ]
+    }
+  ]
+}

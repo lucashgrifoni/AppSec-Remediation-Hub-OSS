@@ -1,0 +1,27 @@
+fallback_owner: appsec
+assets:
+  alpine:3.18:
+    owner: platform
+    service: container-base
+    repository: sample/repo
+    criticality: 4
+    internet_exposed: true
+    data_sensitivity: high
+    ssvc:
+      decision: act
+      exposure: open
+      automatable: yes
+      mission_prevalence: support
+  sample/repo:
+    owner: appsec
+    service: sample-service
+    repository: sample/repo
+    criticality: 4
+    internet_exposed: true
+    data_sensitivity: medium
+    dependency_manifest: samples/requirements.txt
+    ssvc:
+      decision: track
+      exposure: controlled
+      automatable: no
+      mission_prevalence: support

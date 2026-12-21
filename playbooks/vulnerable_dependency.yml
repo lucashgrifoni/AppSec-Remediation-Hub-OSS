@@ -1,0 +1,9 @@
+id: vulnerable_dependency
+category: sca
+required_evidence:
+  - scan
+  - dependency_update
+steps:
+  - Identify fixed version and compatibility impact.
+  - Apply dependency update.
+  - Run tests and a clean scanner validation.

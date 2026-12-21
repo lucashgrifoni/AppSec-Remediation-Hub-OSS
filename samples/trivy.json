@@ -1,0 +1,60 @@
+{
+  "ArtifactName": "alpine:3.18",
+  "Results": [
+    {
+      "Target": "alpine:3.18",
+      "Class": "os-pkgs",
+      "Type": "alpine",
+      "Vulnerabilities": [
+        {
+          "VulnerabilityID": "CVE-2023-45853",
+          "PkgName": "zlib",
+          "InstalledVersion": "1.2.13-r1",
+          "FixedVersion": "1.2.13-r2",
+          "Severity": "CRITICAL",
+          "Title": "zlib integer overflow",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/zlib@1.2.13-r1"
+          },
+          "CVSS": {
+            "nvd": {
+              "V3Score": 9.8
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-5535",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.1.4-r0",
+          "FixedVersion": "3.1.5-r0",
+          "Severity": "HIGH",
+          "Title": "openssl buffer overread",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/openssl@3.1.4-r0"
+          },
+          "CVSS": {
+            "nvd": {
+              "V3Score": 8.1
+            }
+          }
+        },
+        {
+          "VulnerabilityID": "CVE-2024-0727",
+          "PkgName": "openssl",
+          "InstalledVersion": "3.1.4-r0",
+          "FixedVersion": "3.1.5-r0",
+          "Severity": "MEDIUM",
+          "Title": "openssl denial of service",
+          "PkgIdentifier": {
+            "PURL": "pkg:apk/alpine/openssl@3.1.4-r0"
+          },
+          "CVSS": {
+            "nvd": {
+              "V3Score": 5.9
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

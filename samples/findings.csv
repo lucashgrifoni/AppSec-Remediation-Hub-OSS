@@ -1,0 +1,3 @@
+asset_ref,category,severity,title,cve,repository
+sample/repo,sca,high,Manual dependency finding,CVE-2024-5535,sample/repo
+sample/repo,sast,medium,Manual authz review finding,,sample/repo

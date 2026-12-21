@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 424" role="img" aria-labelledby="title desc"><title id="title">Remediation workflow</title><desc id="desc">Scanner reports enter local use cases through the CLI. Domain decisions feed tasks and evidence. Adapters persist to SQLite and produce local reports. Issue submission is opt-in.</desc><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#466680"/></marker></defs>
+<rect x="1" y="1" width="1038" height="422" rx="21" fill="#F8FBFD" stroke="#D6E3EB" stroke-width="1.6"/>
+<text x="30" y="44" fill="#122E45" font-size="27" font-family="Segoe UI,Arial,sans-serif" font-weight="700">AppSec Remediation Hub</text>
+<rect x="248" y="70" width="542" height="328" rx="14" fill="#EAF5F3" stroke="#7BB7AF" stroke-width="1.6"/>
+<text x="270" y="101" fill="#036958" font-size="15" font-family="Segoe UI,Arial,sans-serif" font-weight="700">LOCAL WORKSPACE</text>
+<rect x="22" y="139" width="194" height="99" rx="14" fill="#FFFFFF" stroke="#B6CEDB" stroke-width="1.6"/>
+<text x="36" y="168" fill="#122E45" font-size="19" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Scanner files</text>
+<text x="36" y="196" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">CLI import</text>
+<text x="36" y="219" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Source identity</text>
+<rect x="268" y="139" width="215" height="99" rx="14" fill="#FFFFFF" stroke="#B6CEDB" stroke-width="1.6"/>
+<text x="282" y="168" fill="#122E45" font-size="19" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Application</text>
+<text x="282" y="196" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Normalize and group</text>
+<text x="282" y="219" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Route work</text>
+<rect x="551" y="139" width="219" height="99" rx="14" fill="#122E45" stroke="#122E45" stroke-width="1.6"/>
+<text x="565" y="168" fill="#ffffff" font-size="19" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Domain rules</text>
+<text x="565" y="196" fill="#CCFAF2" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Assess priority</text>
+<text x="565" y="219" fill="#CCFAF2" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Validate evidence</text>
+<rect x="268" y="277" width="215" height="99" rx="14" fill="#FFFFFF" stroke="#B6CEDB" stroke-width="1.6"/>
+<text x="282" y="306" fill="#122E45" font-size="19" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Local adapters</text>
+<text x="282" y="334" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">SQLite and reports</text>
+<text x="282" y="357" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Read-only API</text>
+<rect x="551" y="277" width="219" height="99" rx="14" fill="#FFFFFF" stroke="#B6CEDB" stroke-width="1.6"/>
+<text x="565" y="306" fill="#122E45" font-size="19" font-family="Segoe UI,Arial,sans-serif" font-weight="700">Issue preview</text>
+<text x="565" y="334" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Review changes</text>
+<text x="565" y="357" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Authorize export</text>
+<rect x="824" y="277" width="194" height="99" rx="14" fill="#FFFFFF" stroke="#B6CEDB" stroke-width="1.6"/>
+<text x="838" y="306" fill="#122E45" font-size="19" font-family="Segoe UI,Arial,sans-serif" font-weight="700">GitHub Issues</text>
+<text x="838" y="334" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Optional write</text>
+<text x="838" y="357" fill="#335368" font-size="16" font-family="Segoe UI,Arial,sans-serif" font-weight="400">Scoped access</text>
+<path d="M217 188L265 188" fill="none" stroke="#466680" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M484 188L548 188" fill="none" stroke="#466680" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M373 239L373 274" fill="none" stroke="#466680" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M660 239L660 274" fill="none" stroke="#466680" stroke-width="2.2" marker-end="url(#arrow)"/>
+<path d="M771 326L821 326" fill="none" stroke="#466680" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>

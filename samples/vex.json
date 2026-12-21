@@ -1,0 +1,16 @@
+{
+  "context": "https://openvex.dev/ns/v0.2.0",
+  "author": "AppSec Remediation Hub sample",
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "CVE-2024-34064"
+      },
+      "product": {
+        "name": "sample/repo"
+      },
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path"
+    }
+  ]
+}

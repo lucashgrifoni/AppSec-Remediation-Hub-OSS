@@ -1,0 +1,53 @@
+site_name: AppSec Remediation Hub
+site_url: https://lucashgrifoni.github.io/AppSec-Remediation-Hub
+repo_url: https://github.com/lucashgrifoni/AppSec-Remediation-Hub-OSS
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Repository wiki: openwiki.md
+  - Quickstart:
+      - Install: quickstart/install.md
+      - Demo: quickstart/demo.md
+  - Concepts:
+      - Raw vs Normalized: concepts/raw-vs-normalized.md
+      - Identifiers: concepts/identifiers.md
+      - Finding Group: concepts/finding-group.md
+      - Scoring: concepts/scoring.md
+      - Exceptions: concepts/exceptions.md
+      - Evidence: concepts/evidence.md
+  - Integrations:
+      - Trivy: integrations/trivy.md
+      - SARIF: integrations/sarif.md
+      - Gitleaks: integrations/gitleaks.md
+      - CSV: integrations/csv.md
+      - CycloneDX: integrations/cyclonedx.md
+      - VEX: integrations/vex.md
+      - OCSF: integrations/ocsf.md
+  - Operations:
+      - CI: operations/ci.md
+      - API: operations/api.md
+      - Docker: operations/docker.md
+      - GitHub Issues: operations/github-issues.md
+      - Observability: operations/observability.md
+      - Performance: operations/performance.md
+      - Reports: operations/reports.md
+      - Validation: operations/validation.md
+  - ADR:
+      - CLI First: adr/0001-cli-first.md
+      - OCSF Export: adr/0002-ocsf-export.md
+      - EPSS KEV SSVC: adr/0003-epss-kev-ssvc.md
+      - Hatchling uv: adr/0004-hatchling-uv.md
+      - Delivery identity: adr/0005-delivery-identity.md
+      - Package identity: adr/0006-package-identity.md
+      - Remediation cycles: adr/0007-remediation-cycles.md
+      - Manual regrouping: adr/0008-manual-regrouping.md
+      - Application ports: adr/0009-application-ports.md
+      - Domain records: adr/0010-domain-records.md
+  - Comparison: comparison.md
+  - Releases:
+      - v1.0.0: releases/v1.0.0.md
+      - v0.2.0: releases/v0.2.0.md
+      - v0.1.0: releases/v0.1.0.md
+  - Contributing: contributing.md
