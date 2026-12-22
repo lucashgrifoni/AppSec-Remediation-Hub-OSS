@@ -1,5 +1,5 @@
 site_name: AppSec Remediation Hub
-site_url: https://lucashgrifoni.github.io/AppSec-Remediation-Hub
+site_url: https://lucashgrifoni.github.io/AppSec-Remediation-Hub-OSS/
 repo_url: https://github.com/lucashgrifoni/AppSec-Remediation-Hub-OSS
 theme:
   name: material

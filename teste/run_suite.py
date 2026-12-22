@@ -36,7 +36,7 @@ def run(*, ci: bool) -> int:
             destination / directory.name,
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"),
         )
-    for name in ["pyproject.toml", "README.md"]:
+    for name in ["pyproject.toml", "README.md", "mkdocs.yml"]:
         shutil.copyfile(ROOT / name, destination / name)
     env = os.environ.copy()
     for key in list(env):
