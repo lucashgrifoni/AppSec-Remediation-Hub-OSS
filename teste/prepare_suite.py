@@ -33,6 +33,8 @@ def main() -> None:
     suites = [TEST_ROOT.parent / "tests", *sorted(TEST_ROOT.glob("h[0-9][0-9]"))]
     if len(suites) < 2:
         raise ValueError("Missing regression suites")
+    if (TEST_ROOT / "workflows").is_dir():
+        suites.append(TEST_ROOT / "workflows")
     inventory = {}
     for suite in suites:
         inventory.update(snapshot(suite, DEST / suite.name))
