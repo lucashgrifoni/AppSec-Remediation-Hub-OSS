@@ -7,6 +7,10 @@ Versioning for the supported CLI contract.
 
 ## [Unreleased]
 
+### Fixed
+
+- Canonical links and sitemap entries now point to the public documentation site.
+
 ## [1.0.0] - 2026-12-21
 
 First public release. The CLI and stored records retain the 0.2.0 behavior.
