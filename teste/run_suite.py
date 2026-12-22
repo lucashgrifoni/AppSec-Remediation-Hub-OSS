@@ -30,6 +30,10 @@ def run(*, ci: bool) -> int:
     destination = workspace(ci=ci)
     print(f"Working copy: {destination.relative_to(ROOT)}", flush=True)
     suites = [ROOT / "tests", *sorted(TESTS.glob("h[0-9][0-9]"))]
+    # Source distributions omit GitHub workflows and their checkout-only tests.
+    if (ROOT / ".github").is_dir() or (TESTS / "workflows").is_dir():
+        suites.append(TESTS / "workflows")
+        shutil.copyfile(ROOT / ".github/workflows/release.yml", destination / "release.yml")
     for directory in [*suites, ROOT / "src", ROOT / "samples", ROOT / "playbooks", ROOT / "docs"]:
         shutil.copytree(
             directory,

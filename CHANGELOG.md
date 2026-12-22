@@ -11,6 +11,10 @@ Versioning for the supported CLI contract.
 
 - Canonical links and sitemap entries now point to the public documentation site.
 
+### Security
+
+- Container releases now use a fixed digest for the QEMU emulator image.
+
 ## [1.0.0] - 2026-12-21
 
 First public release. The CLI and stored records retain the 0.2.0 behavior.
