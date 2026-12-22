@@ -55,14 +55,6 @@ jobs:
       - name: Pytest with original and regression suites
         run: uv run --no-sync python -B teste/run_suite.py --ci
 
-      - name: Upload coverage to Codecov
-        if: matrix.os == 'ubuntu-latest' && github.event_name == 'push' && !github.event.repository.private && vars.ENABLE_CODECOV == 'true'
-        uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4
-        with:
-          files: teste/execucoes/ci/run/coverage.xml
-          token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: false
-
       - name: pip-audit
         run: |
           uv export --locked --extra dev --no-emit-project --no-hashes --no-annotate --output-file teste/execucoes/ci/dependencies.txt --quiet
@@ -70,6 +62,35 @@ jobs:
 
       - name: Bandit
         run: uv run --no-sync bandit -r src
+
+      - name: Save the Ubuntu coverage report
+        if: matrix.os == 'ubuntu-latest' && github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private && vars.ENABLE_CODECOV == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-xml
+          path: teste/execucoes/ci/run/coverage.xml
+          if-no-files-found: error
+          retention-days: 1
+
+  codecov:
+    needs: quality
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.repository.private && vars.ENABLE_CODECOV == 'true'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Download the coverage report from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: coverage-xml
+
+      # Codecov writes its token to GITHUB_ENV. Keep it last on a separate runner.
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: coverage.xml
+          disable_search: true
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
 
   package:
     name: Installed wheel and container

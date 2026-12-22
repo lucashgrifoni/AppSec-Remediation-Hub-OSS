@@ -33,7 +33,8 @@ def run(*, ci: bool) -> int:
     # Source distributions omit GitHub workflows and their checkout-only tests.
     if (ROOT / ".github").is_dir() or (TESTS / "workflows").is_dir():
         suites.append(TESTS / "workflows")
-        shutil.copyfile(ROOT / ".github/workflows/release.yml", destination / "release.yml")
+        for workflow in ("ci.yml", "release.yml"):
+            shutil.copyfile(ROOT / ".github/workflows" / workflow, destination / workflow)
     for directory in [*suites, ROOT / "src", ROOT / "samples", ROOT / "playbooks", ROOT / "docs"]:
         shutil.copytree(
             directory,
