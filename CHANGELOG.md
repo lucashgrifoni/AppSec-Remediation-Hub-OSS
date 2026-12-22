@@ -13,6 +13,8 @@ Versioning for the supported CLI contract.
 
 ### Security
 
+- Codecov now runs in a separate job so tests and security checks cannot inherit
+  its upload token. Coverage export remains opt-in.
 - Container releases now use a fixed digest for the QEMU emulator image.
 
 ## [1.0.0] - 2026-12-21
